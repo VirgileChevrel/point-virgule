@@ -7,6 +7,9 @@ Décris ta vidéo, Claude la monte, tu reprends chaque scène à la main. Tout t
 2. Installer Claude Code, lancer `claude` une fois dans un terminal et se connecter avec son abonnement.
 3. Double-cliquer sur `Point-Virgule.bat`. La première fois, il installe le reste et crée un raccourci sur le Bureau.
 
+## Partir d'une idée
+Écris ton idée en haut de l'accueil, ajoute tes images si tu en as, puis « C'est parti ». Claude pose 3 à 5 questions à choix. Réponds à ce que tu veux, il décide du reste. La vidéo se fabrique toute seule, puis tu la télécharges ou tu la retouches dans le montage.
+
 ## Projets
 - **Ajouter un projet** : glisse son .zip sur la fenêtre, ou « Importer un projet ».
 - **Partager un projet** : menu « ... », « Exporter le projet (.zip) ». L'autre le glisse dans son appli.

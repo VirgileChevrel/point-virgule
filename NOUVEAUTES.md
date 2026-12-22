@@ -2,6 +2,11 @@
 
 La première section doit porter la version de `package.json`. Ses lignes s'affichent dans l'appli au moment de la mise à jour (8 au maximum, une phrase chacune).
 
+## 2.6.0
+- Écris ton idée sur l'accueil : Claude te pose quelques questions, puis fabrique la vidéo
+- Barre de progression du début à la vidéo finie, avec reprise si tu fermes l'appli
+- Un plan à valider avant la fabrication, si tu veux
+
 ## 2.5.0
 - Les mises à jour arrivent maintenant de GitHub
 - Bruitages : tes propres sons depuis le dossier medias, avec départ et fondu
