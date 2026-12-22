@@ -6,3 +6,4 @@ Montage vidéo local, piloté par Claude. Tu décris ta vidéo, Claude écrit le
 - **Le développer** : [CONTRIBUER.md](CONTRIBUER.md).
 
 Bruitages de `moteur/sons.zip` : SFX Kit de Wyzowl, CC0.
+Éclairages `decor-*.exr` : paquet `@pmndrs/assets`. Textures `bois*.jpg` : exemples de three.js.
