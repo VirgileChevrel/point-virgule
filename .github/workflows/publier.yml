@@ -1,0 +1,28 @@
+name: Publier
+# Une version part en ligne quand package.json change de numéro sur main. Sinon, rien ne se passe.
+on:
+  push:
+    branches: [main]
+concurrency: publier
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "La version $v est déjà en ligne."; else echo "nouvelle=oui" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.nouvelle
+        uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - if: steps.v.outputs.nouvelle
+        run: npm ci && pip install numpy --break-system-packages && node outils/verifier.mjs
+      - if: steps.v.outputs.nouvelle
+        run: gh release create "v${{ steps.v.outputs.version }}" construit/Point-Virgule.zip construit/version.json --target "$GITHUB_SHA" --title "Point-Virgule ${{ steps.v.outputs.version }}" --notes-file construit/notes.md --latest

@@ -1,0 +1,159 @@
+{
+ "nom": "Buron",
+ "largeur": 1080,
+ "hauteur": 1920,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "01-lait",
+   "titre": "Un lait",
+   "fichier": "01-lait.html",
+   "duree": 3.75,
+   "bruitages": [
+    {
+     "t": 0.625,
+     "son": "goutte",
+     "volume": 0.9
+    },
+    {
+     "t": 1.25,
+     "son": "plouf",
+     "volume": 0.35
+    },
+    {
+     "t": 3.3125,
+     "son": "vent",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "02-cave",
+   "titre": "Douze mois",
+   "fichier": "02-cave.html",
+   "duree": 5,
+   "bruitages": [
+    {
+     "t": 0.625,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 0.9375,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 1.25,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 1.5625,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 1.875,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 2.1875,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 2.5,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 2.8125,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 3.125,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 3.4375,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 3.75,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 4.0625,
+     "son": "tic",
+     "volume": 0.6
+    },
+    {
+     "t": 4.375,
+     "son": "poc",
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "id": "03-montagne",
+   "titre": "Une montagne",
+   "fichier": "03-montagne.html",
+   "duree": 3.75,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "vent",
+     "volume": 0.6
+    },
+    {
+     "t": 1.25,
+     "son": "cloche",
+     "volume": 0.35
+    },
+    {
+     "t": 2.1875,
+     "son": "cloche",
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "id": "04-logo",
+   "titre": "La part",
+   "fichier": "04-logo.html",
+   "duree": 4.3,
+   "bruitages": [
+    {
+     "t": 0.625,
+     "son": "coupe",
+     "volume": 0.9
+    },
+    {
+     "t": 0.9375,
+     "son": "poc",
+     "volume": 0.8
+    },
+    {
+     "t": 1.5625,
+     "son": "impact",
+     "volume": 0.6
+    }
+   ]
+  }
+ ],
+ "son": {
+  "musique": {
+   "style": "folk",
+   "bpm": 96,
+   "rythme": 3.75,
+   "fin": 15,
+   "volume": 0.9
+  }
+ }
+}

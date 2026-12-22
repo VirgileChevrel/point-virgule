@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><style>
+body{background:#111;color:#fff}#v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#st{left:6%;right:6%;bottom:19%;text-align:center;font-size:calc(var(--l)*.082);letter-spacing:-.015em;line-height:1.08;text-shadow:0 .05em .25em #000a}
+#st span{display:inline-block;margin:0 .13em;padding:0 .1em;border-radius:.12em}</style></head><body><img id="v" alt=""><script type="module">
+// Face cam : clip + sous-titres mot à mot + recadrages. donnees : {clip, accent, encre, zooms:[{t,k,x,y}]} (t relatif à la scène)
+import {S,prog,E,mix,el,ouvrirClip,L} from '/moteur/outils.js'
+document.body.style.setProperty('--l',L+'px');const D=S.donnees,clip=await ouvrirClip(D.clip||'rush'),v=document.getElementById('v'),st=el('','');st.id='st'
+const groupes=[];for(const m of S.mots){const g=groupes.at(-1),d=g?.at(-1);if(!g||g.length>=4||m.debut-d.fin>.35||/[.!?,;:]$/.test(d.mot))groupes.push([m]);else g.push(m)}
+let vu=-1;window.seek=async t=>{await clip.image(v,S.debut+t)
+ const zs=[{t:-1,k:1,x:50,y:40},...(D.zooms||[])],i=zs.findLastIndex(z=>t>=z.t),z=zs[i];v.style.transformOrigin=`${z.x??50}% ${z.y??40}%`;v.style.transform=`scale(${z.k+(t-Math.max(0,z.t))*.006})`
+ const g=groupes.findLastIndex(g=>t>=g[0].debut-.04);const on=g>=0&&t<(groupes[g+1]?Math.min(groupes[g+1][0].debut,groupes[g].at(-1).fin+.5):groupes[g].at(-1).fin+.5)
+ if(g!==vu){vu=g;st.innerHTML='';groupes[g]?.forEach(m=>{const s=document.createElement('span');s.textContent=m.mot;st.append(s)})}
+ st.style.visibility=on?'visible':'hidden';if(on){st.style.transform=`scale(${mix(.86,1,prog(t,groupes[g][0].debut-.04,groupes[g][0].debut+.16,E.expo))})`
+  const act=groupes[g].findLastIndex(m=>t>=m.debut-.02);[...st.children].forEach((s,j)=>{s.style.background=j===act?(D.accent||'#FFC23C'):'transparent';s.style.color=j===act?(D.encre||'#1a1208'):'#fff';s.style.textShadow=j===act?'none':''})}}
+</script></body></html>

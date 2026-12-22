@@ -1,0 +1,19 @@
+node_modules
+modeles-ia/
+modules-python/
+__pycache__/
+sortie/
+versions/
+cache/
+corbeille/
+construit/
+reglages.json
+.python-ok
+.raccourci
+.version
+.env*
+# Tes projets restent chez toi : seuls les exemples sont partagés
+projets/*
+!projets/buron/
+!projets/une-ile/
+!projets/trois-heures/

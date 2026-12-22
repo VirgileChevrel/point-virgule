@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><link rel="stylesheet" href="../commun/style.css"></head><body><script type="module">
+import {prog, E, mix, el, mots, L, H} from '/moteur/outils.js'
+import {creerVille} from '/moteur/ville.js'
+const ville = creerVille({L, H})
+for (const c of ['top:0', 'bottom:0']) el('', c).className = 'bande'
+const texte = (h, y) => { const d = el(h, `top:${y}px`); d.className = 't'; return mots(d) }
+// réglages du plan : heure, position et cible de la caméra, focale (fov), brume, nuages, pousse (0 à 1), routes (0 à 1)
+const plan = t => ({t: 60 + t * 1.8, heure: 13.4, azimut: 30, pos: [9 - 1.5 + t * .8, 21 - t * 1.6, 27 + 2.6], cible: [9, 1.2, 27], fov: 42, ombre: 30, roulis: 0, flou: .8})
+window.seek = t => {
+  ville.rendu({t, ...plan(t)})
+  
+}
+</script></body></html>

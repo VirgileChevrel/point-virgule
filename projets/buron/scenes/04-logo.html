@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><link rel="stylesheet" href="../commun/style.css"></head><body><script type="module">
+import {prog, E, mix, el, mots, hasard, borne, L, H} from '/moteur/outils.js'
+// Un seul disque, au même endroit du début à la fin : lait, meule, soleil, puis logo. b = un temps de la musique (96 bpm).
+const b = .625, X = 540, Y = 1070, R = 330, TAU = Math.PI * 2, S2 = 3.75, S3 = 8.75, S4 = 12.5
+const rvb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), melange = (a, c, k) => { const A = rvb(a), B = rvb(c); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], k)))})` }
+function film() {
+  const c = document.createElement('canvas'); c.width = L; c.height = H; document.body.prepend(c); const g = c.getContext('2d')
+  const txt = (h, y, col) => { const d = el(h, `top:${y}px;color:${col}`); d.className = 't'; return mots(d) }
+  const a = txt('Un bon lait.', 330, '#FFF3DA'), m1 = txt('Douze mois', 200, '#F6D27A'), m2 = txt('de patience.', 375, '#F6D27A'), n1 = txt('Un coin', 190, '#1F4A3A'), n2 = txt('de montagne.', 365, '#1F4A3A')
+  const logo = el('Buron', 'top:290px;color:#FFF3DA'); logo.className = 'logo'; const ml = mots(logo), p = el('Marque inventée pour la démo', 'top:1570px;color:#FFF3DA'); p.className = 'p'; const mp = mots(p)
+  const disque = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.fill() }
+  const crete = (base, amp, gr, col, haut) => { g.fillStyle = col; g.beginPath(); g.moveTo(-20, H + 20); for (let x = -20; x <= L + 20; x += 10) g.lineTo(x, relief(x, base, amp, gr) + haut); g.lineTo(L + 20, H + 20); g.fill() }
+  const relief = (x, base, amp, gr) => base - amp * (Math.sin(x * .0042 + gr) * .6 + Math.sin(x * .0097 + gr * 2.3) * .28 + Math.sin(x * .021 + gr) * .07)
+  function vache(x, y, t, z) { g.save(); g.translate(x, y); g.scale(z, z); g.fillStyle = '#7A2E1C'; const pas = i => Math.sin(t * 9 + i) * 7
+    for (const [px, i] of [[-42, 0], [-26, 3.1], [28, 1.6], [42, 4.7]]) { g.save(); g.translate(px, -34); g.rotate(pas(i) * .035); g.fillRect(-6, 0, 12, 36); g.restore() }
+    g.beginPath(); g.roundRect(-58, -84, 118, 56, 18); g.fill(); const h = Math.sin(t * 9) * 3; g.beginPath(); g.roundRect(48, -104 + h, 50, 34, 12); g.fill()
+    g.strokeStyle = '#7A2E1C'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(-56, -76); g.quadraticCurveTo(-80, -60, -72 + pas(2) * .8, -34); g.stroke()
+    g.strokeStyle = '#FFF3DA'; g.lineWidth = 6; g.beginPath(); g.moveTo(56, -102 + h); g.quadraticCurveTo(44, -124 + h, 52, -138 + h); g.moveTo(68, -103 + h); g.quadraticCurveTo(82, -122 + h, 78, -138 + h); g.stroke(); disque(55, -60 + h, 8, '#F2B632'); g.restore() }
+  return T => {
+    // fond : chaque décor arrive par un volet circulaire parti du disque
+    const volet = (t, col) => { const k = prog(T, t, t + .6, E.deux); if (k > 0) disque(X, Y, k * 1500, col) }
+    g.fillStyle = '#C93A2E'; g.fillRect(0, 0, L, H); volet(S2 - .3, '#2B2A4A'); volet(S3 - .25, '#BFE3E6'); volet(S4 - .15, '#1F4A3A')
+    // montagnes derrière et devant le soleil
+    const dehors = prog(T, S3, S3 + .8, E.sortie) * (1 - prog(T, S4 - .3, S4 + .15, E.entree)), bas = (1 - dehors) * 1100, lever = dehors * 12
+    if (dehors > 0) crete(1130, 150, 1.1, '#8CC3B4', bas * 1.15)
+    // goutte de lait
+    if (T < b * 2) { const y = mix(-120, Y, borne((T - b * .9) / (b * 1.1)) ** 2); g.fillStyle = '#FFF9EC'; g.beginPath(); g.moveTo(X, y - 120); g.bezierCurveTo(X + 26, y - 60, X + 58, y - 30, X + 58, y + 10); g.arc(X, y + 10, 58, 0, Math.PI); g.bezierCurveTo(X - 58, y - 30, X - 26, y - 60, X, y - 120); g.fill() }
+    else {
+      for (let i = 0; i < 3; i++) { const k = (T - b * 2 - i * .16) / 1; if (k > 0 && k < 1) { g.strokeStyle = `rgba(255,249,236,${(1 - k) * .8})`; g.lineWidth = 16 * (1 - k); g.beginPath(); g.arc(X, Y, mix(120, 640, E.sortie(k)), 0, TAU); g.stroke() } }
+      for (let i = 0; i < 9; i++) { const k = (T - b * 2) / .7; if (k < 1) { const an = i / 9 * TAU + .3, d = E.sortie(k) * (300 + hasard(i, 2) * 230); disque(X + Math.cos(an) * d, Y + Math.sin(an) * d * .9 + k * k * 160, 26 * (1 - k) * (1 + hasard(i, 3)), '#FFF9EC') } }
+      const age = borne((T - S2 - b * .8) / (b * 6)), soleil = prog(T, S3 - .1, S3 + .45, E.sortie) * (1 - prog(T, S4 - .1, S4 + .3)), pousse = prog(T, b * 2, b * 2 + .9, E.ressort)
+      const ec = T > S2 + b * 7 ? Math.exp(-(T - S2 - b * 7) * 9) * Math.sin((T - S2 - b * 7) * 26) * .06 : 0, r = R * pousse * (1 + ec) * (1 + (T < S2 ? Math.sin(T * 5) * .012 : 0)), cy = Y - lever * 1.6
+      const part = prog(T, S4 + b * 1.5, S4 + b * 1.5 + .6, E.depasse), A0 = -.95, A1 = -.22, tour = T > S4 ? 0 : 0
+      const meule = () => { const croute = prog(T, S2 - .1, S2 + .4) * (1 - soleil), pate = melange('#FFF9EC', '#F2B632', age), bord = melange('#F3E3BF', '#A8642A', age)
+        if (croute > 0) disque(X, cy, r + 26 * croute, bord); disque(X, cy, r, soleil > 0 ? melange('#F2B632', '#FFC83D', soleil) : pate)
+        g.save(); g.beginPath(); g.arc(X, cy, r, 0, TAU); g.clip(); for (let i = 0; i < 46; i++) { const k = borne((age - hasard(i, 4) * .8) * 5) * (1 - soleil); if (k <= 0) continue; const an = hasard(i, 5) * TAU, d = Math.sqrt(hasard(i, 6)) * r * .94; g.fillStyle = i % 3 ? '#E09E22' : '#FFD06A'; g.save(); g.translate(X + Math.cos(an) * d, cy + Math.sin(an) * d); g.rotate(hasard(i, 7) * 3); g.beginPath(); g.ellipse(0, 0, (10 + hasard(i, 8) * 20) * k, (5 + hasard(i, 9) * 8) * k, 0, 0, TAU); g.fill(); g.restore() } g.restore() }
+      if (soleil > 0) { g.strokeStyle = '#FFC83D'; g.lineCap = 'round'; g.lineWidth = 22; for (let i = 0; i < 20; i++) { const an = i / 20 * TAU + T * .12, l = soleil * (i % 2 ? 60 : 105); g.beginPath(); g.moveTo(X + Math.cos(an) * (r + 52), cy + Math.sin(an) * (r + 52)); g.lineTo(X + Math.cos(an) * (r + 52 + l), cy + Math.sin(an) * (r + 52 + l)); if (l > 4) g.stroke() } }
+      if (part <= 0) meule(); else { const mid = (A0 + A1) / 2, secteur = f => { g.save(); g.beginPath(); g.moveTo(X, cy); g.arc(X, cy, 900, A0, A1, f); g.closePath(); g.clip(); meule(); g.restore() }
+        secteur(true); g.save(); g.translate(Math.cos(mid) * 92 * part, Math.sin(mid) * 92 * part); secteur(false); g.restore() }
+      const lame = prog(T, S4 + b * .9, S4 + b * 1.25, E.deux); if (lame > 0 && part <= 0) { g.strokeStyle = '#1F4A3A'; g.lineWidth = 9; g.lineCap = 'butt'; for (const an of [A0, A1]) { g.beginPath(); g.moveTo(X, cy); g.lineTo(X + Math.cos(an) * (R + 28) * lame, cy + Math.sin(an) * (R + 28) * lame); g.stroke() } }
+      // horloge des douze mois
+      const h = prog(T, S2 + .15, S2 + .55, E.depasse) * (1 - prog(T, S3 - .4, S3 - .15, E.entree)); if (h > 0) { const q = (T - S2 - b) / (b / 2), pos = q < 0 ? 0 : Math.min(12, Math.floor(q) + E.depasse(borne((q % 1) * 2.5)))
+        for (let i = 1; i <= 12; i++) { const an = i / 12 * TAU - Math.PI / 2, on = q >= i - 1, z = on ? 1 + Math.exp(-(q - i + 1) * 1.6) * .8 : .62; disque(X + Math.cos(an) * 450, cy + Math.sin(an) * 450, 21 * z * h, on ? '#F6D27A' : '#54527F') }
+        g.save(); g.translate(X, cy); g.rotate(pos / 12 * TAU); g.fillStyle = '#2B2A4A'; g.beginPath(); g.roundRect(-11, -250 * h, 22, 280 * h, 11); g.fill(); disque(0, 0, 27 * h, '#2B2A4A'); g.restore() }
+    }
+    if (dehors > 0) { crete(1370, 130, 3.6, '#4F9A78', bas); const vx = mix(-160, 700, borne((T - S3 - .2) / 3.6)), pente = Math.atan2(relief(vx + 40, 1560, 90, 5.2) - relief(vx - 40, 1560, 90, 5.2), 80)
+      const bx = 830, by = relief(bx, 1370, 130, 3.6) + bas; g.fillStyle = '#FFF3DA'; g.fillRect(bx - 75, by - 62, 150, 90); g.fillStyle = '#C93A2E'; g.beginPath(); g.moveTo(bx - 100, by - 56); g.lineTo(bx - 58, by - 128); g.lineTo(bx + 58, by - 128); g.lineTo(bx + 100, by - 56); g.fill(); g.fillStyle = '#1F4A3A'; g.fillRect(bx - 17, by - 32, 34, 60)
+      crete(1560, 90, 5.2, '#1F6B4C', bas * .8); g.save(); g.translate(vx, relief(vx, 1560, 90, 5.2) + bas * .8 + 3); g.rotate(pente); vache(0, 0, T, 1.75); g.restore() }
+    a(T, b * 2, .1, S2 - .55); m1(T, S2 + .25, .1, S3 - .5); m2(T, S2 + .5, .1, S3 - .45); n1(T, S3 + .3, .1, S4 - .45); n2(T, S3 + .55, .1, S4 - .4); ml(T, S4 + b * 2.4); mp(T, S4 + b * 3.4, .05)
+  }
+}
+const DEBUT = 12.5 // position de cette scène dans le film ; le décor et la caméra sont continus. Garde le raccord avec les scènes voisines
+const f = film(); window.seek = t => f(DEBUT + t)
+</script></body></html>

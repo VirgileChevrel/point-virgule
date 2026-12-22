@@ -1,0 +1,233 @@
+{
+ "nom": "Une île",
+ "largeur": 1920,
+ "hauteur": 1080,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "01-rien",
+   "titre": "Rien",
+   "fichier": "01-rien.html",
+   "duree": 5.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "mer",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "02-route",
+   "titre": "La route",
+   "fichier": "02-route.html",
+   "duree": 4.0,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "braam",
+     "volume": 0.25
+    },
+    {
+     "t": 0.5,
+     "son": "vent",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "03-tout-le-monde",
+   "titre": "La ville pousse",
+   "fichier": "03-tout-le-monde.html",
+   "duree": 6.6667,
+   "bruitages": [
+    {
+     "t": 4.05,
+     "son": "montee",
+     "volume": 0.8
+    },
+    {
+     "t": 0.7,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 1.033,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 1.366,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 1.699,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 2.032,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 2.365,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 2.698,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 3.031,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 3.364,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 3.697,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 4.03,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 4.363,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 4.696,
+     "son": "poc",
+     "volume": 0.16
+    },
+    {
+     "t": 5.029,
+     "son": "poc",
+     "volume": 0.16
+    }
+   ]
+  },
+  {
+   "id": "04-avenue",
+   "titre": "Avenue",
+   "fichier": "04-avenue.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.7
+    }
+   ]
+  },
+  {
+   "id": "05-carrefour",
+   "titre": "Carrefour",
+   "fichier": "05-carrefour.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "id": "06-pont",
+   "titre": "Pont",
+   "fichier": "06-pont.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "id": "07-tours",
+   "titre": "Contre-plongée",
+   "fichier": "07-tours.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.45
+    },
+    {
+     "t": 0.1,
+     "son": "montee",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "08-soir",
+   "titre": "Le soir",
+   "fichier": "08-soir.html",
+   "duree": 5.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "braam",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "09-nuit",
+   "titre": "La nuit tombe",
+   "fichier": "09-nuit.html",
+   "duree": 6.6667,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "mer",
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "id": "10-la-tienne",
+   "titre": "La tienne",
+   "fichier": "10-la-tienne.html",
+   "duree": 8.6667,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "braam",
+     "volume": 0.35
+    },
+    {
+     "t": 2.667,
+     "son": "impact",
+     "volume": 0.5
+    }
+   ]
+  }
+ ],
+ "son": {
+  "musique": {
+   "style": "cinema",
+   "bpm": 90,
+   "rythme": 16,
+   "calme": 32,
+   "fin": 37.333,
+   "volume": 0.95
+  }
+ }
+}

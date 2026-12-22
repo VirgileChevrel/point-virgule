@@ -1,0 +1,229 @@
+{
+ "nom": "Trois heures",
+ "largeur": 1920,
+ "hauteur": 1080,
+ "fps": 24,
+ "scenes": [
+  {
+   "id": "01-trois-heures",
+   "titre": "Trois heures",
+   "fichier": "01-trois-heures.html",
+   "duree": 5.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "pluie",
+     "volume": 0.4
+    },
+    {
+     "t": 2.667,
+     "son": "orage",
+     "volume": 0.9
+    },
+    {
+     "t": 0.4,
+     "son": "sirene",
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "id": "02-orage",
+   "titre": "Orage",
+   "fichier": "02-orage.html",
+   "duree": 2.6667,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "orage",
+     "volume": 0.8
+    },
+    {
+     "t": 0,
+     "son": "pluie",
+     "volume": 0.28
+    }
+   ]
+  },
+  {
+   "id": "03-toi-non-plus",
+   "titre": "Fenêtre",
+   "fichier": "03-toi-non-plus.html",
+   "duree": 2.6667,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "pluie",
+     "volume": 0.2
+    },
+    {
+     "t": 0.05,
+     "son": "montee",
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "id": "04-rue",
+   "titre": "Rue",
+   "fichier": "04-rue.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "id": "05-carrefour",
+   "titre": "Carrefour",
+   "fichier": "05-carrefour.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "06-voie",
+   "titre": "Voie rapide",
+   "fichier": "06-voie.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "07-construire",
+   "titre": "Chantier",
+   "fichier": "07-construire.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.5
+    },
+    {
+     "t": 0.1,
+     "son": "vent",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "08-tours",
+   "titre": "Tours",
+   "fichier": "08-tours.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "09-pont",
+   "titre": "Pont",
+   "fichier": "09-pont.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "10-plus-haut",
+   "titre": "Plus haut",
+   "fichier": "10-plus-haut.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "11-toits",
+   "titre": "Sur les toits",
+   "fichier": "11-toits.html",
+   "duree": 1.3333,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.5
+    },
+    {
+     "t": 0.0,
+     "son": "montee",
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "id": "12-aube",
+   "titre": "Le jour",
+   "fichier": "12-aube.html",
+   "duree": 2.6667,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "braam",
+     "volume": 0.45
+    },
+    {
+     "t": 0,
+     "son": "mer",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "13-a-toi",
+   "titre": "À toi",
+   "fichier": "13-a-toi.html",
+   "duree": 6.0,
+   "bruitages": [
+    {
+     "t": 0,
+     "son": "impact",
+     "volume": 0.9
+    },
+    {
+     "t": 0,
+     "son": "braam",
+     "volume": 0.35
+    }
+   ]
+  }
+ ],
+ "son": {
+  "musique": {
+   "style": "rap",
+   "bpm": 90,
+   "rythme": 10.667,
+   "pause": [
+    21.333000000000002,
+    24.0
+   ],
+   "volume": 0.9
+  }
+ }
+}

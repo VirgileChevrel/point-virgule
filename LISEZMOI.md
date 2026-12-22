@@ -1,0 +1,22 @@
+# Point-Virgule
+
+Décris ta vidéo, Claude la monte, tu reprends chaque scène à la main. Tout tourne sur ton PC.
+
+## Installation (Windows)
+1. Installer Node.js 22, Python 3.12 (cocher « Add to PATH »), Chrome ou Edge, et Git pour Windows.
+2. Installer Claude Code, lancer `claude` une fois dans un terminal et se connecter avec son abonnement.
+3. Double-cliquer sur `Point-Virgule.bat`. La première fois, il installe le reste et crée un raccourci sur le Bureau.
+
+## Projets
+- **Ajouter un projet** : glisse son .zip sur la fenêtre, ou « Importer un projet ».
+- **Partager un projet** : menu « ... », « Exporter le projet (.zip) ». L'autre le glisse dans son appli.
+- **Mettre à jour l'appli** : clique sur « Mettre à jour » quand le bouton apparaît. Tes projets ne bougent pas. L'ancienne version est gardée dans `cache/ancienne-version`.
+- Des images déposées sur l'accueil créent un nouveau projet avec elles.
+
+## Montage
+- Clique sur une scène, puis écris ta demande dans l'onglet Claude. Jusqu'à trois demandes avancent en même temps, et tu peux continuer à monter.
+- Tire les bords d'une scène pour la rogner, glisse-la pour la déplacer, S pour couper, Ctrl + Z pour annuler.
+- Textes, logos, transitions, étalonnage, musique, bruitages et sous-titres se règlent sans Claude, donc sans consommer de quota.
+- La liste des raccourcis est derrière le « ? » en haut à droite.
+
+Les projets sont dans `projets/`, les vidéos exportées dans `projets/<nom>/sortie/`, les éléments supprimés dans `corbeille/`.

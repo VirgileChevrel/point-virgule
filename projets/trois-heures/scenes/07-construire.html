@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><link rel="stylesheet" href="../commun/style.css"></head><body><script type="module">
+import {prog, E, mix, el, mots, L, H} from '/moteur/outils.js'
+import {creerVille} from '/moteur/ville.js'
+const ville = creerVille({L, H})
+for (const c of ['top:0', 'bottom:0']) el('', c).className = 'bande'
+const texte = (h, y) => { const d = el(h, `top:${y}px`); d.className = 't'; return mots(d) }
+const flash = (t, a) => t < a ? 0 : Math.max(0, Math.exp(-(t - a) * 7) + .8 * Math.exp(-Math.abs(t - a - .16) * 26) - .05) * .85 // éclair à l'instant a
+const x0 = texte("Tu construis.", 800)
+// réglages du plan à l'instant t : voir « Ville cinématique » dans CLAUDE.md
+const plan = t => ({t: 140 + t, heure: 17.2 + t * .35, azimut: 62, pousse: .12 + .88 * prog(t, 0, 1.25, x => x * x * (3 - 2 * x)), pos: [58 + t * 6, 20 + t * 3, 86 - t * 3], cible: [4, 8, 4], fov: 42, ombre: 110, nuagesVite: 12, expo: 1.08})
+window.seek = t => {
+  ville.filmer(t, plan)
+  x0(t, 0.08, .07, 1.25)
+}
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><link rel="stylesheet" href="../commun/style.css"></head><body><script type="module">
+import {prog, E, mix, el, mots, L, H} from '/moteur/outils.js'
+import {creerVille} from '/moteur/ville.js'
+const ville = creerVille({L, H})
+for (const c of ['top:0', 'bottom:0']) el('', c).className = 'bande'
+const texte = (h, y) => { const d = el(h, `top:${y}px`); d.className = 't'; return mots(d) }
+const x0 = texte("Quelqu’un arrive.", 800)
+const x1 = texte("Puis tout le monde.", 800)
+// réglages du plan : heure, position et cible de la caméra, focale (fov), brume, nuages, pousse (0 à 1), routes (0 à 1)
+const plan = t => {const k = t / 6.667, a = .62 - k * .5, R = mix(172, 128, prog(t, 0, 6.667, E.deux)); return {heure: 7.9 + prog(t, 0, 6.667, x => x) * 5.4, azimut: 24, pousse: prog(t, .35, 6.2, x => x * .55 + x * x * .45), pos: [Math.sin(a) * R, mix(50, 33, k), Math.cos(a) * R], cible: [4, 7, 0], fov: 34, ombre: 125, brume: .6, nuages: .55, nuagesVite: 9}}
+window.seek = t => {
+  ville.rendu({t, ...plan(t)})
+  x0(t, 0.6, .09, 2.9)
+  x1(t, 3.5, .09, 6.2)
+}
+</script></body></html>

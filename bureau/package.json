@@ -1,0 +1,1 @@
+{"name":"bureau","private":true,"dependencies":{"@electron/packager":"^20.3.1","7zip-bin":"^5.2.0","electron":"^45.8.2"}}

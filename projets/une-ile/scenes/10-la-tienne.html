@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><link rel="stylesheet" href="../commun/style.css"></head><body><script type="module">
+import {prog, E, mix, el, mots, L, H} from '/moteur/outils.js'
+import {creerVille} from '/moteur/ville.js'
+const ville = creerVille({L, H})
+for (const c of ['top:0', 'bottom:0']) el('', c).className = 'bande'
+const texte = (h, y) => { const d = el(h, `top:${y}px`); d.className = 't'; return mots(d) }
+const f = el('Et si c’était la tienne ?', 'top:470px;font-size:138px'); f.className = 't c'; const x0 = mots(f)
+const g = el('Ville, musique et bruitages générés en code', 'top:650px'); g.className = 'p'; const x1 = mots(g)
+// réglages du plan : heure, position et cible de la caméra, focale (fov), brume, nuages, pousse (0 à 1), routes (0 à 1)
+const plan = t => {const k = prog(t, 0, 8.667, E.sortie), a = .95 - t * .045; return {heure: 22.4, azimut: 40, pos: [Math.sin(a) * mix(84, 70, k), mix(24, 41, k), Math.cos(a) * mix(84, 70, k)], cible: [2, mix(9, 4, k), 2], fov: 36, nuages: .5, expo: 1.35, flou: .7, fondu: (1 - .45 * prog(t, 2.2, 3.2, E.lin)) * (1 - prog(t, 7.5, 8.5, E.lin))}}
+window.seek = t => {
+  ville.rendu({t, ...plan(t)})
+  x0(t, 2.667, .1, 7.3) 
+  x1(t, 4, .04, 7.35)
+}
+</script></body></html>
