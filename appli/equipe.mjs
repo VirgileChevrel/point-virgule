@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto'
 import {renommer, effacer} from '../moteur/projet.mjs'
 const URL_ = process.env.PV_SUPA_URL || 'https://kbizgbgbvvhjgpfiyzoa.supabase.co', CLE = process.env.PV_SUPA_CLE || 'sb_publishable_MEUGZDAFADdzvYfhDh6oDw_H1Wf_5_0'
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, FICHIER = /^(projet\.json|(scenes|commun)\/[\w-][\w.-]*\.(html|m?js|css|json))$/
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, FICHIER = /^(projet\.json|(scenes|commun)\/[\w-][\w.-]*\.(html|m?js|css|json)|source\/(?!.*\.\.)[\w. \/-]+\.\w{1,5})$/
 const txt = (x, n) => String(x ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, n), liste = (x, n, l) => (Array.isArray(x) ? x : []).map(v => txt(v, l)).filter(Boolean).slice(0, n)
 // une fiche vient d'un modèle ou d'un autre PC : on ne garde que ce qui a la bonne forme
 export const nettoyer = f => ({resume: txt(f?.resume, 400), etiquettes: liste(f?.etiquettes, 12, 30), regles: liste(f?.regles, 14, 260), eviter: liste(f?.eviter, 8, 200), marche: txt(f?.marche, 600), format: txt(f?.format, 20), duree: +f?.duree || 0,

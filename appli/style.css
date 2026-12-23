@@ -77,3 +77,4 @@ dialog{margin:auto;background:var(--table);color:var(--t);border:0;border-radius
 dialog.grand{width:min(820px,94vw)}.detail video,.detail img{width:100%;max-height:46vh;object-fit:contain;background:#000;border-radius:8px}.detail ul{margin:0;padding-left:19px;display:grid;gap:5px}.detail p{margin:0}.detail h3{margin:6px 0 -6px}
 .refs{gap:8px}.jeton.ref{background:var(--jaune);color:var(--surJ);font-weight:600}.jeton.ref button{color:inherit}.vide{padding:34px 0;max-width:34em}
 #corpsEquipe>.col{display:grid;gap:22px}.recu>button{flex:none}
+#verifDit:empty{display:none}#verifDit{max-width:15em;font-weight:600;position:relative;z-index:1;background:var(--rouge);border-radius:6px;padding:4px 8px 4px 0}

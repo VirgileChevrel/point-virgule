@@ -2,6 +2,14 @@
 
 La première section doit porter la version de `package.json`. Ses lignes s'affichent dans l'appli au moment de la mise à jour (8 au maximum, une phrase chacune).
 
+## 2.10.0
+- Importer une vidéo finie (MP4, MOV) : elle est coupée en plans que tu montes, avec son propre son
+- Importer un dossier de vidéo fait avec Claude ou à la main, sans passer par un zip
+- Claude peut recréer une vidéo codée ailleurs en scènes modifiables
+- Une vidéo importée se retient pour l'équipe, avec son code d'origine s'il est là
+- Glisser une vidéo ou un dossier sur la fenêtre suffit
+- La recherche de mise à jour répond à côté du bouton
+
 ## 2.9.0
 - Un compte chacun : Virgile, Théo et Max partagent la même bibliothèque en direct
 - Retenir une vidéo réussie : Claude en tire un style réutilisable, visible chez toute l'équipe
