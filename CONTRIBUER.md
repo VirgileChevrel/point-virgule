@@ -37,3 +37,6 @@ Une fois acceptée, GitHub teste, fabrique le zip et le met en ligne. Tout le mo
 - `moteur/` : rendu, son, ville 3D, caméra
 - `CLAUDE.md` : consignes que Claude suit pour **monter une vidéo**. L'améliorer améliore toutes les vidéos.
 - `bureau/` : la fenêtre Windows (Electron) et l'installateur, fabriqué à la main pour l'instant
+- `appli/equipe.mjs` : comptes, copie locale de la bibliothèque, temps réel et envois (Supabase). `appli/recettes.mjs` : Claude écrit et fusionne les recettes. `appli/equipe.js` : les écrans.
+- `bureau/supabase.sql` : tables et droits d'accès. Les adresses des membres se mettent dans Supabase, jamais dans ce dépôt.
+- La clé `sb_publishable_…` est publique. Une clé `sb_secret_…` ou `service_role` ne doit jamais arriver ici.

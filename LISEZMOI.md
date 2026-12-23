@@ -13,6 +13,15 @@ Décris ta vidéo, Claude la monte, tu reprends chaque scène à la main. Tout t
 ## S'inspirer d'une vidéo
 Colle un lien TikTok ou YouTube sous ton idée, ou dans une demande à Claude. L'appli lit la vidéo dans le lecteur officiel, sans la télécharger, et Claude en reprend le rythme, les cadrages et l'ambiance avec tes images à toi. Il n'entend pas le son. Compte le temps de la vidéo, jusqu'à 3 minutes ; au-delà, il regarde le début, la fin et quatre passages.
 
+## L'équipe
+« Rejoindre l'équipe » sur l'accueil, avec le compte créé par Virgile. Une seule connexion suffit.
+- **Retenir pour l'équipe** (menu d'un projet, ou à la fin d'une vidéo) : Claude écrit une recette avec les règles du style, le code réutilisable et un petit aperçu. Tout le monde la reçoit. La vidéo complète et tes fichiers restent sur ton PC, mais l'aperçu montre les images de la vidéo.
+- **Choisir un style de l'équipe** sous ton idée : Claude reprend la technique avec ton sujet. Sans choix, il prend ce qui ressemble le plus à ta demande.
+- **J'aime / Bof** et **Leçons** : Claude en tient compte dans les vidéos suivantes.
+- **Envoyer à un membre de l'équipe** : une copie du projet, vos versions restent séparées.
+
+Hors ligne, tu gardes la dernière copie reçue.
+
 ## Projets
 - **Ajouter un projet** : glisse son .zip sur la fenêtre, ou « Importer un projet ».
 - **Partager un projet** : menu « ... », « Exporter le projet (.zip) ». L'autre le glisse dans son appli.
