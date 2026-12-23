@@ -2,6 +2,14 @@
 
 La première section doit porter la version de `package.json`. Ses lignes s'affichent dans l'appli au moment de la mise à jour (8 au maximum, une phrase chacune).
 
+## 2.9.0
+- Un compte chacun : Virgile, Théo et Max partagent la même bibliothèque en direct
+- Retenir une vidéo réussie : Claude en tire un style réutilisable, visible chez toute l'équipe
+- Choisir un style de l'équipe au moment de raconter une idée ou de demander une retouche
+- Donner son avis sur chaque style, Claude en tient compte
+- Partager des leçons que Claude applique à toutes les vidéos
+- Envoyer une copie d'un projet à un membre de l'équipe
+
 ## 2.8.0
 - Un fichier verrouillé par Windows ne fait plus planter l'appli
 - Plusieurs vidéos en même temps, avec une vue d'ensemble sur l'accueil
