@@ -10,6 +10,9 @@ Décris ta vidéo, Claude la monte, tu reprends chaque scène à la main. Tout t
 ## Partir d'une idée
 Écris ton idée en haut de l'accueil, ajoute tes images si tu en as, puis « C'est parti ». Claude pose 3 à 5 questions à choix. Réponds à ce que tu veux, il décide du reste. La vidéo se fabrique toute seule, puis tu la télécharges ou tu la retouches dans le montage.
 
+## S'inspirer d'une vidéo
+Colle un lien TikTok ou YouTube sous ton idée, ou dans une demande à Claude. L'appli lit la vidéo dans le lecteur officiel, sans la télécharger, et Claude en reprend le rythme, les cadrages et l'ambiance avec tes images à toi. Il n'entend pas le son. Compte le temps de la vidéo, jusqu'à 3 minutes ; au-delà, il regarde le début, la fin et quatre passages.
+
 ## Projets
 - **Ajouter un projet** : glisse son .zip sur la fenêtre, ou « Importer un projet ».
 - **Partager un projet** : menu « ... », « Exporter le projet (.zip) ». L'autre le glisse dans son appli.

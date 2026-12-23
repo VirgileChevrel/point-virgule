@@ -1,5 +1,6 @@
 // Habillage posé sur chaque scène, identique dans l'aperçu et au rendu : textes, images, sous-titres, transitions, étalonnage.
 (() => {
+  if (window.APERCU) addEventListener('pagehide', () => document.querySelectorAll('canvas').forEach(c => { try { (c.getContext('webgl2') || c.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext() } catch {} })) // rend la mémoire de la carte graphique tout de suite
   let C = window.COUCHE, racine, pret, der = 0
   const F = '/node_modules/@fontsource', POLICES = {grotesque: ['PV Grotesque', F + '-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2', '200 800'], sobre: ['PV Sobre', F + '-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2', '400 700'], serif: ['PV Serif', F + '/young-serif/files/young-serif-latin-400-normal.woff2', '400'], affiche: ['PV Affiche', F + '/anton/files/anton-latin-400-normal.woff2', '400'], manuscrite: ['PV Main', F + '-variable/caveat/files/caveat-latin-wght-normal.woff2', '400 700'], pixel: ['PV Pixel', F + '-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2', '400 700']}
   const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sort = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x), deux = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, ressort = x => x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(11 * x)
