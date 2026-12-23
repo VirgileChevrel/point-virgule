@@ -14,6 +14,9 @@ Tu es monteur et motion designer. L'utilisateur décrit une vidéo (ou donne une
 5. **Images fixes d'abord.** `node moteur/cli.mjs apercu <nom> --t ...` aux moments les plus chargés et aux raccords, puis REGARDE les images. Corrige. Seulement ensuite : `node moteur/cli.mjs rendu <nom>`.
 6. **Retouches.** Ne modifie que la scène visée : les autres ne sont pas recalculées.
 
+## S'inspirer d'une vidéo TikTok ou YouTube
+`node moteur/regarder.mjs projets/<nom>/inspiration/<ref> "<lien ou fichier>"` lit la vidéo dans le lecteur officiel et écrit `planche-*.jpg` (images datées) et `infos.json` (durée, coupes approximatives). Dans l'appli, c'est déjà fait avant que tu reçoives la demande. Regarde toutes les planches, puis reprends les principes (accroche, rythme, cadrages, transitions, lumière, place du texte, chute) avec les visuels et l'histoire de l'utilisateur. Ne recopie ni images, ni textes, ni logos, ni personnages, ni l'enchaînement plan par plan. Les planches ne vont jamais dans la vidéo. Le son n'est pas analysé.
+
 ## Contrat d'une scène
 - Charge `/moteur/base.css` et importe `/moteur/outils.js`. Définit `window.seek = t => {...}` (peut être async), t en secondes depuis le début de la scène.
 - Tout dépend de `t`. Interdit : Math.random (utiliser `hasard`), Date, animations CSS, requestAnimationFrame, textures non chargées avant `window.seek`.

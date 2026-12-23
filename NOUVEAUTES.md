@@ -2,6 +2,11 @@
 
 La première section doit porter la version de `package.json`. Ses lignes s'affichent dans l'appli au moment de la mise à jour (8 au maximum, une phrase chacune).
 
+## 2.7.0
+- Colle un lien TikTok ou YouTube : Claude regarde la vidéo et s'en inspire
+- Marche aussi dans une demande faite à Claude depuis le montage
+- Si la vidéo refuse d'être lue, tu peux donner le fichier à la place
+
 ## 2.6.0
 - Écris ton idée sur l'accueil : Claude te pose quelques questions, puis fabrique la vidéo
 - Barre de progression du début à la vidéo finie, avec reprise si tu fermes l'appli
