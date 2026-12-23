@@ -8,7 +8,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z)
 export const image = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('image introuvable : ' + src)); i.src = src })
 
 export function creerOptique({L, H}) {
-  const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance'}); r.setPixelRatio(window.devicePixelRatio || 1); r.setSize(L, H); r.domElement.style.cssText = 'position:absolute;inset:0'; document.body.prepend(r.domElement)
+  const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance'}); r.setPixelRatio((window.devicePixelRatio || 1) * (window.APERCU || 1)); r.setSize(L, H); r.domElement.style.cssText = 'position:absolute;inset:0'; document.body.prepend(r.domElement)
   r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap
   const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, L / H, .05, 400), k = window.devicePixelRatio || 1, w = Math.round(L * k), h = Math.round(H * k)
   s.background = new THREE.Color(0)

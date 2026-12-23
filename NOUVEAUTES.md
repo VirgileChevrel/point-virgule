@@ -2,6 +2,14 @@
 
 La première section doit porter la version de `package.json`. Ses lignes s'affichent dans l'appli au moment de la mise à jour (8 au maximum, une phrase chacune).
 
+## 2.8.0
+- Un fichier verrouillé par Windows ne fait plus planter l'appli
+- Plusieurs vidéos en même temps, avec une vue d'ensemble sur l'accueil
+- Barre de progression régulière, temps restant et heure de fin
+- Moins de carte graphique utilisée dans l'éditeur, et le PC reste fluide pendant un export
+- Colle un lien TikTok ou YouTube : Claude regarde la vidéo et s'en inspire
+- Rapport d'erreurs à copier depuis les Réglages
+
 ## 2.7.0
 - Colle un lien TikTok ou YouTube : Claude regarde la vidéo et s'en inspire
 - Marche aussi dans une demande faite à Claude depuis le montage
