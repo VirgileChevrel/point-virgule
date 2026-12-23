@@ -13,6 +13,12 @@ Décris ta vidéo, Claude la monte, tu reprends chaque scène à la main. Tout t
 ## S'inspirer d'une vidéo
 Colle un lien TikTok ou YouTube sous ton idée, ou dans une demande à Claude. L'appli lit la vidéo dans le lecteur officiel, sans la télécharger, et Claude en reprend le rythme, les cadrages et l'ambiance avec tes images à toi. Il n'entend pas le son. Compte le temps de la vidéo, jusqu'à 3 minutes ; au-delà, il regarde le début, la fin et quatre passages.
 
+## Importer une vidéo faite ailleurs
+« Importer » sur l'accueil, ou glisse le fichier ou le dossier sur la fenêtre.
+- **Une vidéo** (5 minutes au maximum) : elle est coupée en plans. Tu coupes, déplaces, accélères, recadres, ajoutes des textes. Le son suit chaque plan. Ce qui est dessiné dans l'image ne se change pas.
+- **Un dossier** : l'appli prend la vidéo finie, le code et les visuels. Soit tu gardes la vidéo finie, soit Claude relit le code et la recrée en scènes modifiables. C'est plus long, compare avec l'original.
+- **Un projet Point-Virgule** : en zip ou en dossier.
+
 ## L'équipe
 « Rejoindre l'équipe » sur l'accueil, avec le compte créé par Virgile. Une seule connexion suffit.
 - **Retenir pour l'équipe** (menu d'un projet, ou à la fin d'une vidéo) : Claude écrit une recette avec les règles du style, le code réutilisable et un petit aperçu. Tout le monde la reçoit. La vidéo complète et tes fichiers restent sur ton PC, mais l'aperçu montre les images de la vidéo.

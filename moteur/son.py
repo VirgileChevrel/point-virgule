@@ -292,6 +292,20 @@ if env_.any():  # une petite pièce autour des bruitages, sinon ils sonnent coll
     n = int(.9*SR); ir = rng.standard_normal((n, 2))*np.exp(-np.arange(n)/SR*8)[:, None]; F = N+n
     for c_ in (0, 1): q = passe_bas(ir[:, c_], 5000); q /= np.sqrt((q**2).sum()); mix[:, c_] += np.fft.irfft(np.fft.rfft(env_[:, c_], F)*np.fft.rfft(q, F), F)[:N]
 mus *= creux[:, None]
+_d, _fin = 0, None
+for _s in P["scenes"]:  # le son d'une vidéo importée suit chaque plan : coupe, ordre, vitesse
+    _p, _v, _o = _s.get("piste"), _s.get("vitesse") or 1, _s.get("decalage") or 0; t0 = _d; _d += _s["duree"]
+    if not _p or not _p.get("volume", 1): _fin = None; continue
+    nom = _p["fichier"]
+    if not nom.startswith("medias/") or ".." in nom or not (dos/nom).is_file(): continue
+    de = _p.get("depart", 0)+_o; lie = _fin == (nom, round(de, 2), _v); _fin = (nom, round(de+_s["duree"]*_v, 2), _v); q_, at = _v, []
+    while q_ < .5: at.append("atempo=0.5"); q_ /= .5
+    while q_ > 2: at.append("atempo=2"); q_ /= 2
+    r_ = subprocess.run([ff, "-loglevel", "error", "-ss", str(de), "-t", str(_s["duree"]*_v), "-i", str(dos/nom), "-vn", "-af", ",".join(at+[f"atempo={q_}"]) if _v != 1 else "anull", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True)
+    x = np.frombuffer(r_.stdout, "<f4").reshape(-1, 2).astype(float)*_p.get("volume", 1); a = round(t0*SR); x = x[:max(0, min(round(_s["duree"]*SR), N-a))]
+    if not len(x): continue
+    if not lie: k = min(len(x), 240); x[:k] *= np.linspace(0, 1, k)[:, None]
+    mix[a:a+len(x)] += x
 if cfg.get("voix") and (dos / cfg["voix"]).exists():
     v = charger(dos / cfg["voix"])[:N]*VV; niv = np.zeros(N); niv[:len(v)] = np.abs(v).max(1)
     k = int(.25*SR); env = np.convolve(np.pad(niv[::480] > .02, 25, mode="edge"), np.ones(51)/51, "same")[25:-25]

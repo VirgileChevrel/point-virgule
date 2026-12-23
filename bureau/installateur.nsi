@@ -9,11 +9,11 @@ InstallDir "$LOCALAPPDATA\Programs\Point-Virgule"
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 BrandingText "Virgule"
-VIProductVersion "2.9.0.0"
+VIProductVersion "2.10.0.0"
 VIAddVersionKey "ProductName" "Point-Virgule"
 VIAddVersionKey "CompanyName" "Virgule"
 VIAddVersionKey "FileDescription" "Installateur de Point-Virgule"
-VIAddVersionKey "FileVersion" "2.9.0"
+VIAddVersionKey "FileVersion" "2.10.0"
 VIAddVersionKey "LegalCopyright" "Virgule"
 !define MUI_ICON "ressources/atelier/appli/icone.ico"
 !define MUI_UNICON "ressources/atelier/appli/icone.ico"
@@ -52,7 +52,7 @@ Section
   CreateShortcut "$DESKTOP\Point-Virgule.lnk" "$INSTDIR\Point-Virgule.exe"
   CreateShortcut "$SMPROGRAMS\Point-Virgule.lnk" "$INSTDIR\Point-Virgule.exe"
   WriteRegStr HKCU "${DESINST}" "DisplayName" "Point-Virgule"
-  WriteRegStr HKCU "${DESINST}" "DisplayVersion" "2.9.0"
+  WriteRegStr HKCU "${DESINST}" "DisplayVersion" "2.10.0"
   WriteRegStr HKCU "${DESINST}" "Publisher" "Virgule"
   WriteRegStr HKCU "${DESINST}" "DisplayIcon" "$INSTDIR\Point-Virgule.exe"
   WriteRegStr HKCU "${DESINST}" "UninstallString" '"$INSTDIR\Desinstaller.exe"'

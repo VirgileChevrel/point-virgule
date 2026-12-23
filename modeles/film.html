@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/moteur/base.css"><style>
+body{background:#000}#v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style></head><body><img id="v" alt=""><script type="module">
+// Un plan d'une vidéo importée. donnees : {film, depart, zoom, x, y}. Ajoute ici ce qui doit passer par-dessus l'image, dans window.seek.
+import {S,ouvrirClip} from '/moteur/outils.js'
+const D=S.donnees,clip=await ouvrirClip(D.film||'film'),v=document.getElementById('v')
+v.style.transformOrigin=`${D.x??50}% ${D.y??50}%`;v.style.transform=`scale(${D.zoom||1})`
+window.seek=async t=>{await clip.image(v,(D.depart||0)+t)}
+</script></body></html>
